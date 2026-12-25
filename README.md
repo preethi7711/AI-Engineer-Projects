@@ -62,6 +62,6 @@ pipenv run python rag.py
 
 ---
 
-**Preethi S** | AI Engineering & Intelligent Systems
+
 
 Foundational implementations developed through hands-on experimentation with the NeonLearn AI Engineering course.
