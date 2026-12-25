@@ -1,54 +1,67 @@
-## Requirements
+# AI Engineering | LLMs, RAG & Agentic Systems
 
-- Python 3.12
-- [Pipenv](https://pipenv.pypa.io/)
-- A Groq API key. Some scripts also need a Hugging Face token, a Tavily key, or Postgres.
+Practical implementations of modern AI system architectures — from token-budgeted LLM inference and vector-based retrieval to stateful agents, self-refining workflows and multi-agent orchestration.
 
-## Setup
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
+![Groq](https://img.shields.io/badge/Groq-F55036)
+![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1)
+
+## Technical Implementations
+
+| Module | Engineering Concepts |
+|---|---|
+| [LLM Chatbot](chat_bot.py) | Streaming inference, context-window management, conversation summarization, token budgeting and cost estimation |
+| [Zero-Shot Classifier](sentiment_analysis.py) | Local NLI-based classification using DistilBERT |
+| [Semantic Search](embedding.py) | Dense vector embeddings, MiniLM, cosine similarity and semantic retrieval |
+| [RAG Pipeline](rag.py) | Token-aware chunking, ChromaDB persistence, MD5-based deduplication and citation-grounded generation |
+| [Tool-Calling Agent](agent.py) | Dynamic tool invocation, Tavily search and conversational state |
+| [Persistent Memory](checkpointers.py) | PostgreSQL checkpointing, thread isolation and summarization middleware |
+| [Self-Refining Workflow](graph.py) | LangGraph state management, conditional edges and evaluator-driven revision loops |
+| [Multi-Agent Orchestration](multi_agent.py) | Supervisor-worker architecture and specialized agent delegation |
+| [Structured Generation](prompt_template.py) | JSON Schema-constrained inference and typed information extraction |
+| [Schema Validation](pydantic_validation.py) | Pydantic models, type enforcement and data validation |
+
+## Architecture Patterns
+
+```text
+RAG         : Document → Chunking → Embeddings → Vector Search → LLM
+Agent       : Query → Tool Selection → Execution → Response
+Memory      : Agent → Checkpointer → PostgreSQL → State Recovery
+LangGraph   : Generate → Evaluate → Refine → Terminate
+Multi-Agent : Supervisor → Specialized Agents → Aggregated Response
+```
+
+## Quick Start
 
 ```bash
+pip install pipenv
 pipenv install
-pipenv shell
 ```
 
-Create a `.env` file in the project root:
+Configure `.env`:
 
+```env
+GROQ_API_KEY=
+HF_TOKEN=
+TAVILY_API_KEY=
+DATABASE_URL=
 ```
-GROQ_API_KEY=<your groq key>
-HF_TOKEN=<your hugging face token>      # chat_bot.py (gated Llama tokenizer)
-TAVILY_API_KEY=<your tavily key>        # agent.py (web search tool)
-DATABASE_URL=<postgres connection uri>  # checkpointers.py
-```
 
-Every script calls `dotenv.load_dotenv()`, so the file is picked up automatically.
-
-## Running
+Run an implementation:
 
 ```bash
 pipenv run python rag.py
 ```
 
-Scripts with a `chat_loop` / `chat` REPL read from stdin — type `q` to exit.
+## Engineering Focus
 
-## Scripts
+`Context Engineering` · `Semantic Retrieval` · `Inference Cost Management` · `Stateful Agents` · `Conditional Orchestration` · `Structured Generation` · `Persistent Memory`
 
-| File | What it does |
-| --- | --- |
-| `chat_bot.py` | Streaming chat bot over the Groq OpenAI-compatible API. Trims and periodically summarizes history, counts tokens with the Llama 3.1 tokenizer, enforces a prompt-length and daily token budget, and reports estimated cost. |
-| `sentiment_analysis.py` | Zero-shot sentiment classification with a local `transformers` pipeline (`typeform/distilbert-base-uncased-mnli`) — no API calls. |
-| `embedding.py` | Sentence embeddings with `sentence-transformers/all-MiniLM-L6-v2`; cosine similarity search over a list of sentences, both by hand and via `util.semantic_search`. |
-| `rag.py` | Retrieval-augmented QA over `symptoms.pdf`. Splits pages with a tiktoken-aware splitter, embeds with MiniLM, persists to a Chroma store in `./chroma`, then answers questions with a source-citing, grounded-only system prompt. |
-| `agent.py` | LangChain agent with two tools: a stub `get_weather` and Tavily web search. Keeps a running message list across turns. |
-| `checkpointers.py` | Agent with a `PostgresSaver` checkpointer and `SummarizationMiddleware`. Two thread IDs demonstrate persistent, switchable sessions (`ch` toggles between them); prints final state on exit. |
-| `graph.py` | LangGraph write → review loop. A draft node and a scoring node run until the score hits 10 or three revisions are used, with feedback fed back into the next draft. |
-| `multi_agent.py` | Supervisor pattern: a main agent delegates to a fruit expert and a veggie expert, each exposed to it as a tool. |
-| `prompt_template.py` | Structured output — a Pydantic `User` model extracted from a biography paragraph via `with_structured_output(..., method='json_schema')`. |
-| `pydantic_validation.py` | Scratch file for Pydantic model behavior. |
+---
 
-## Notes
+**Preethi S** | AI Engineering & Intelligent Systems
 
-- Chunks in `rag.py` are keyed by an MD5 of their content, so re-running the script re-ingests
-  the PDF idempotently rather than duplicating documents.
-- `chat_bot.py` and `rag.py` read the env var as `GROQ_APIT_KEY` (note the typo), which does not
-  match `GROQ_API_KEY` in `.env`. Either fix the variable name in the code or define both.
-- `chroma/` and `.env` are gitignored — the vector store rebuilds itself on the next `rag.py` run.
+Foundational implementations developed through hands-on experimentation with the NeonLearn AI Engineering course.
