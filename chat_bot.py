@@ -70,7 +70,7 @@ class ChatBot:
             model='openai/gpt-oss-20b',
             messages=self.messages,
             temperature=0.7,
-            stream=True
+            stream_options={"include_usage": True}
         )
 
         response_text = ''
