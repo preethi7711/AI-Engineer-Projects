@@ -10,7 +10,7 @@ dotenv.load_dotenv()
 class ChatBot:
     def __init__(self):
         self.llm = OpenAI(
-            api_key=os.getenv('GROQ_APIT_KEY'),
+            api_key=os.getenv('GROQ_API_KEY'),
             base_url='https://api.groq.com/openai/v1'
         )
 
